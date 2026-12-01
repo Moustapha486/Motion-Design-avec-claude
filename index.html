@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Design avec Claude</title>
+<meta name="description" content="Un guide PDF pas à pas pour créer des vidéos animées avec Claude, même avec la version gratuite. Sans logiciel complexe, sans coder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   VARIABLES : modifie ici couleurs, prix et lien d'achat
+   ========================================================= */
+:root{
+  --navy:#0B1B3F;
+  --navy-2:#13275A;
+  --blue:#2F5BFF;
+  --blue-dark:#1E43D6;
+  --ice:#EEF2FB;
+  --line:#DCE3F2;
+  --ink:#0B1B3F;
+  --muted:#56627F;
+  --white:#fff;
+  --r:8px;
+  --shadow:0 1px 2px rgba(11,27,63,.06),0 8px 24px rgba(11,27,63,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.bg-ice{background:var(--ice)}
+.bg-navy{background:var(--navy);color:#fff}
+.bg-navy .muted{color:#B7C3E3}
+
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.bg-navy .eyebrow{color:#8FA8FF}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5.5vw,38px);line-height:1.15;font-weight:800;letter-spacing:-.015em;margin-bottom:14px}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+p.lead{font-size:18px;color:var(--muted);max-width:640px}
+.muted{color:var(--muted)}
+.head{margin-bottom:32px}
+.head p{max-width:640px}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 26px;border-radius:var(--r);border:1px solid var(--blue-dark);box-shadow:0 6px 16px rgba(47,91,255,.28);transition:transform .15s,background .15s;cursor:pointer}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn.block{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* Hero */
+.hero{padding:40px 0 56px;background:var(--ice)}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:6px;margin-bottom:22px}
+.hero h1 span{background:linear-gradient(transparent 62%,#BFD0FF 62%)}
+.hero p.lead{margin:18px 0 28px}
+.hero-grid{display:grid;gap:36px}
+.cta-row{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.by{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.by b{color:var(--ink)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+
+/* Couverture du guide (à remplacer par ta vraie image) */
+.cover{position:relative;max-width:300px;margin:0 auto}
+.cover-box{aspect-ratio:3/4;background:var(--navy);color:#fff;border-radius:10px;padding:26px 22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 24px 50px rgba(11,27,63,.35);border:1px solid var(--navy-2)}
+.cover-box small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8FA8FF;font-weight:700}
+.cover-box strong{font-size:26px;line-height:1.1;margin:8px 0;font-weight:800}
+.cover-box span{font-size:13px;color:#B7C3E3}
+.price-badge{position:absolute;right:-10px;bottom:-16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 16px;box-shadow:var(--shadow);text-align:center}
+.price-badge small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.price-badge b{font-size:24px;color:var(--blue)}
+
+/* Cartes */
+.grid{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.card .ico{width:44px;height:44px;border-radius:8px;background:var(--ice);color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:14px;border:1px solid var(--line)}
+.card p{color:var(--muted);margin-top:6px;font-size:15px}
+.bg-ice .card{background:#fff}
+
+/* Vidéos */
+.video{aspect-ratio:16/9;background:var(--navy);border-radius:var(--r);overflow:hidden;border:1px solid var(--navy-2);display:grid;place-items:center;color:#8FA8FF;font-weight:600;font-size:14px;text-align:center;padding:12px}
+.video iframe{width:100%;height:100%;border:0}
+.vplay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;color:#fff;text-decoration:none;font-weight:700;font-size:16px;background:radial-gradient(circle at 70% 30%,#2F5BFF55,transparent 60%),var(--navy)}
+.vplay i{font-style:normal;width:64px;height:64px;border-radius:50%;background:#E5322D;display:grid;place-items:center;font-size:24px;padding-left:4px;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .15s}
+.vplay:hover i{transform:scale(1.08)}
+.vplay small{font-weight:500;color:#B7C3E3;font-size:13px}
+
+/* Étapes */
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--navy-2);border:1px solid #223A7A;border-radius:var(--r);padding:20px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-weight:800}
+.step p{color:#B7C3E3;font-size:15px;margin-top:2px}
+
+/* Programme */
+.modules{display:grid;gap:10px;counter-reset:m}
+.module{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-weight:600;box-shadow:0 1px 2px rgba(11,27,63,.05)}
+.module::before{counter-increment:m;content:counter(m,decimal-leading-zero);color:var(--blue);font-weight:800;font-size:14px;min-width:26px}
+
+/* Pour qui */
+.list{list-style:none;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.list li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+
+/* Offre */
+.offer{max-width:520px;margin:0 auto;background:#fff;color:var(--ink);border-radius:10px;padding:32px 26px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.offer .old{color:var(--muted);text-decoration:line-through;font-size:18px}
+.offer .price{font-size:52px;font-weight:800;line-height:1.1;color:var(--navy);margin:4px 0 2px}
+.offer .price small{font-size:20px;font-weight:700}
+.offer ul{list-style:none;text-align:left;margin:22px 0;display:grid;gap:10px}
+.offer li{display:flex;gap:10px;font-size:15px}
+.offer li::before{content:"✓";color:var(--blue);font-weight:800}
+.offer .fine{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:0;margin-bottom:10px;box-shadow:0 1px 2px rgba(11,27,63,.05)}
+summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--blue);font-weight:700;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--muted);font-size:15px}
+
+/* À propos */
+.about{display:grid;gap:20px;align-items:center}
+.about .avatar{width:84px;height:84px;font-size:30px}
+
+/* Final */
+.final{text-align:center}
+.final p.lead{margin:0 auto 26px;color:#B7C3E3}
+
+footer{padding:28px 0;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+footer p+p{margin-top:6px}
+
+/* Barre d'achat collante (mobile) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(11,27,63,.08)}
+.sticky b{font-size:20px;color:var(--navy)}
+.sticky small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.sticky .btn{padding:12px 20px;font-size:15px}
+
+/* Tablette / desktop */
+@media(min-width:720px){
+  section{padding:80px 0}
+  .hero{padding:64px 0 80px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}
+  .cta-row{flex-direction:row;align-items:center;gap:22px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .modules{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:auto 1fr;gap:28px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .sticky{display:none}
+  body{padding-bottom:0}
+}
+
+/* Compte à rebours */
+.bar{background:#E5322D;color:#fff;text-align:center;padding:10px 14px;font-weight:600;font-size:14px}
+.bar b,.cdbox b{font-variant-numeric:tabular-nums;background:#fff;color:#E5322D;padding:2px 9px;border-radius:6px;margin-left:6px}
+.cdbox{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 18px;margin:6px 0 28px;font-weight:600}
+/* Kit */
+.kit{display:grid;gap:16px}
+.kit-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.kit-card .num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.kit-card p{color:var(--muted);margin-top:6px;font-size:15px}
+.kit-card.hl{border:2px solid var(--blue);background:var(--navy);color:#fff}
+.kit-card.hl p{color:#B7C3E3}.kit-card.hl .num{background:#fff;color:var(--navy)}
+/* Offre détaillée */
+.offer .label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;text-align:left;margin-top:20px}
+.offer ul{margin-top:12px}
+/* Avis */
+.reviews{display:grid;gap:16px}
+.review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.review .stars{font-size:15px;letter-spacing:2px}
+.review p{color:var(--ink);font-size:15px}
+.review .who{margin-top:auto;font-weight:700}
+.review .who small{display:block;font-weight:600;color:#0E8F3A;font-size:12px}
+.rating{font-weight:700;color:var(--muted);margin-top:4px}
+@media(min-width:720px){.kit{grid-template-columns:repeat(2,1fr)}.reviews{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.reviews{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar">⏳ Offre spéciale : se termine dans <b class="cd">24:00:00</b></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Guide PDF · Vidéos pas à pas</span>
+      <h1>Crée tes premières vidéos en <span>motion design</span></h1>
+      <p class="lead">Tu décris ton idée en français, Claude génère l'animation. Un guide PDF et des vidéos pas à pas pour apprendre une méthode simple, applicable même avec la version gratuite, sans logiciel compliqué et sans écrire une ligne de code.</p>
+      <div class="cta-row">
+        <!-- REMPLACE le lien par ton lien de paiement Chariow -->
+        <a class="btn" href="https://jmsttfty.mychariow.shop/prd_e57xnnc9/checkout" id="cta-hero">Télécharger le guide</a>
+        <div class="by">Offre valable 24h seulement</div>
+      </div>
+    </div>
+    <div class="cover" aria-hidden="true">
+      <!-- Remplace ce bloc par l'image de ta couverture : <img src="couverture.jpg" alt="Couverture du guide"> -->
+      <div class="cover-box">
+        <small>Le guide complet</small>
+        <strong>Le motion design avec Claude</strong>
+        <span>De l'idée à la vidéo finie : méthode, prompts et bonnes pratiques.</span>
+      </div>
+      <div class="price-badge"><small>24h seulement</small><b>900 F CFA</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PREUVE : VIDÉOS ================= -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Les résultats</span>
+      <h2>Regarde ce que cette méthode permet de créer</h2>
+      <p class="muted">Lance les vidéos : c'est la meilleure démonstration.</p>
+    </div>
+    <div class="grid c3">
+      <!-- Remplace chaque bloc par : <iframe src="https://www.youtube.com/embed/ID_VIDEO" allowfullscreen loading="lazy"></iframe> -->
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/_IZCnSiaS60?rel=0&playsinline=1" title="Réalisation 1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/GJ6CKWMmL_E?rel=0&playsinline=1" title="Réalisation 2" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/J8h8EqRXaww?rel=0&playsinline=1" title="Réalisation 3" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLÈME / MÉTHODE ================= -->
+<section class="bg-ice">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Pourquoi un guide</span>
+      <h2>L'IA seule ne suffit pas, il faut une méthode</h2>
+      <p class="muted">Sans cadre, on obtient des animations approximatives et on recommence dix fois. Avec une méthode claire, on gagne du temps et la qualité suit dès les premiers essais.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card"><div class="ico">1</div><h3>Zéro prérequis</h3><p>Pas besoin de savoir animer ni coder. Tu écris ce que tu veux voir, c'est tout.</p></div>
+      <div class="card"><div class="ico">2</div><h3>Compatible version gratuite</h3><p>Tu peux démarrer sans abonnement et passer à une offre payante seulement si tu en as besoin.</p></div>
+      <div class="card"><div class="ico">3</div><h3>Des prompts prêts à copier</h3><p>Une bibliothèque de modèles à adapter à tes projets pour ne plus partir d'une page blanche.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MÉTHODE EN ÉTAPES ================= -->
+<section class="bg-navy">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">La méthode</span>
+      <h2>De l'idée à la vidéo, en 4 étapes</h2>
+      <p class="muted">Un enchaînement simple à suivre à chaque nouveau projet.</p>
+    </div>
+    <div class="steps">
+      <!-- Adapte ces 4 étapes pour qu'elles correspondent EXACTEMENT à la méthode de ton guide -->
+      <div class="step"><div><h3>Cadrer l'idée</h3><p>Définir le message, le public et la durée de la vidéo.</p></div></div>
+      <div class="step"><div><h3>Rédiger le prompt</h3><p>Décrire les scènes, le rythme et le style avec les bons mots.</p></div></div>
+      <div class="step"><div><h3>Générer et ajuster</h3><p>Demander à Claude de corriger, étape par étape, jusqu'au résultat voulu.</p></div></div>
+      <div class="step"><div><h3>Exporter et publier</h3><p>Ajouter voix off et musique, puis diffuser sur tes réseaux ou chez un client.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTENU ================= -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Ce que tu reçois</span>
+      <h2>Tout est inclus dans un seul pack</h2>
+      <p class="muted">Tout le kit pour passer de l'idée à la vidéo.</p>
+    </div>
+    <div class="kit">
+      <div class="kit-card"><div class="num">1</div><h3>Le guide complet</h3><p>Clair, illustré, pas à pas. Sur téléphone, tablette ou ordinateur.</p></div>
+      <div class="kit-card"><div class="num">2</div><h3>Le script prêt à l'emploi</h3><p>Tu adaptes, tu lances ta vidéo en quelques minutes.</p></div>
+      <div class="kit-card hl"><div class="num">3</div><h3>Le skill Claude</h3><p>L'arme secrète : Claude applique tout seul rythme, typo, couleurs et formats pro.</p></div>
+      <div class="kit-card"><div class="num">+</div><h3>Les bonus</h3><p>Bibliothèque de prompts, checklist qualité, glossaire du motion design.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMME ================= -->
+<section class="bg-ice">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Au programme</span>
+      <h2>10 modules pour progresser sans te perdre</h2>
+    </div>
+    <div class="modules">
+      <!-- Adapte les titres au sommaire réel de ton guide -->
+      <div class="module">Comprendre les bases du motion design</div>
+      <div class="module">Comment Claude construit une animation</div>
+      <div class="module">Les outils et ce qu'il faut préparer</div>
+      <div class="module">Installer ton espace de travail</div>
+      <div class="module">Les règles d'une animation soignée</div>
+      <div class="module">La méthode complète, pas à pas</div>
+      <div class="module">La bibliothèque de prompts</div>
+      <div class="module">Cas pratique : une vidéo de 30 secondes</div>
+      <div class="module">Les erreurs fréquentes à éviter</div>
+      <div class="module">Aller plus loin et proposer ce service</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POUR QUI ================= -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Pour qui ?</span>
+      <h2>Ce guide est fait pour toi si…</h2>
+    </div>
+    <ul class="list">
+      <li>Tu veux créer des vidéos pour ton activité ou tes réseaux sociaux.</li>
+      <li>Tu débutes et les logiciels de montage te paraissent compliqués.</li>
+      <li>Tu cherches une compétence à proposer à des clients.</li>
+      <li>Tu veux un budget minimal pour commencer.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= OFFRE ================= -->
+<section class="bg-navy" id="offre">
+  <div class="wrap">
+    <div class="head" style="text-align:center">
+      <span class="eyebrow">Offre valable 24h</span>
+      <h2>Profite du prix promo <span style="color:#8FA8FF">avant la hausse.</span></h2>
+      <p class="muted" style="margin:0 auto">Le prix actuel est volontairement bas pour que tout le monde puisse apprendre cette compétence. <b style="color:#8FA8FF">Il va bientôt augmenter.</b></p>
+      <div class="cdbox">⏳ Se termine dans <b class="cd">24:00:00</b></div>
+    </div>
+    <div class="offer">
+      <div class="old">1 900 F CFA</div>
+      <div class="price">900 <small>F CFA</small></div>
+      <p class="muted" style="color:var(--muted)">Paiement unique, sans abonnement</p>
+      <div class="label">Tu reçois</div>
+      <ul>
+        <li>Le guide complet en 10 modules</li>
+        <li>Le script et le skill Claude prêts à l'emploi</li>
+        <li>Prompts, checklist qualité et glossaire</li>
+        <li>Accès immédiat, paiement unique, accès à vie</li>
+        <li>Mobile Money ou carte bancaire</li>
+      </ul>
+      <a class="btn block" href="https://jmsttfty.mychariow.shop/prd_e57xnnc9/checkout">Je prends le guide au prix promo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVIS ================= -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Avis</span>
+      <h2>Ils ont appliqué la méthode</h2>
+      <div class="rating">⭐ 5/5 · 8 avis d'acheteurs vérifiés</div>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Franchement, ce guide est une pépite ! 😍 Je ne connaissais presque rien au Motion Design, mais les explications m'ont permis de comprendre comment créer mes premières vidéos. Je recommande ! »</p><div class="who">Aïcha M.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Très bon contenu, simple et facile à comprendre. J'ai particulièrement apprécié les explications étape par étape. Même en étant débutant, on arrive à suivre sans difficulté. »</p><div class="who">Kevin D.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Je cherchais justement une méthode pour créer des vidéos animées avec l'IA. Ce guide m'a beaucoup aidée à comprendre le fonctionnement de Claude. Très intéressant ! »</p><div class="who">Grâce T.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Honnêtement, je ne pensais pas qu'on pouvait faire autant de choses avec la version gratuite de Claude. Le guide m'a ouvert les yeux sur plusieurs possibilités. Merci ! »</p><div class="who">Junior B.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Guide très bien organisé, les explications sont claires et les exemples pratiques. C'est exactement le genre de ressource que je recherchais pour me lancer. »</p><div class="who">Mireille A.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« J'ai beaucoup appris avec cette formation PDF. J'aime surtout le fait qu'on puisse avancer à son rythme et revenir sur les différentes étapes. Je valide ! »</p><div class="who">Emmanuel K.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Très belle découverte ! Je voulais apprendre à créer des vidéos professionnelles sans investir dans des logiciels compliqués. Ce guide est une excellente base pour commencer. »</p><div class="who">Fatou S.<small>✔ Acheteur vérifié</small></div></div>
+      <div class="review"><div class="stars" aria-label="5 étoiles sur 5">⭐⭐⭐⭐⭐</div><p>« Le contenu est vraiment intéressant et accessible. J'ai découvert des techniques que je ne connaissais absolument pas. Je recommande à tous ceux qui veulent explorer le Motion Design avec l'IA. »</p><div class="who">David H.<small>✔ Acheteur vérifié</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="bg-ice">
+  <div class="wrap" style="max-width:760px">
+    <div class="head">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2>Tu as encore un doute ?</h2>
+    </div>
+    <details>
+      <summary>Est-ce que ça marche avec la version gratuite de Claude ?</summary>
+      <p>Oui, tu peux commencer avec la version gratuite. Elle suffit pour apprendre la méthode et réaliser tes premières vidéos.</p>
+    </details>
+    <details>
+      <summary>Quand est-ce que je reçois le guide ?</summary>
+      <p>Immédiatement après le paiement : l'accès s'affiche à l'écran et t'est aussi envoyé par e-mail (pense à vérifier tes spams).</p>
+    </details>
+    <details>
+      <summary>Comment payer ?</summary>
+      <p>Clique sur le bouton d'achat, renseigne ton nom et ton e-mail, puis paie par Mobile Money ou carte bancaire. C'est un paiement unique.</p>
+    </details>
+    <details>
+      <summary>Dois-je savoir coder ou faire du montage ?</summary>
+      <p>Non. Le guide part de zéro et t'explique chaque étape avec des exemples concrets.</p>
+    </details>
+    <details>
+      <summary>Comment retrouver mon achat ?</summary>
+      <p>Utilise l'e-mail de confirmation ou ton espace « Mes achats » sur la boutique avec l'adresse utilisée lors du paiement.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="bg-navy final">
+  <div class="wrap">
+    <h2>Ta première vidéo peut commencer ce soir</h2>
+    <p class="lead">Pas besoin d'être motion designer. Lance-toi avec la version gratuite de Claude.</p>
+    <a class="btn" href="https://jmsttfty.mychariow.shop/prd_e57xnnc9/checkout">Je commence maintenant</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Ce site n'est affilié ni à Meta, ni à Facebook, ni à Anthropic. Claude est une marque d'Anthropic.</p>
+    <p>© 2026 Tous droits réservés.</p>
+  </div>
+</footer>
+
+<!-- Barre d'achat collante mobile -->
+<div class="sticky">
+  <div><b>900 F CFA</b><small>Offre valable 24h</small></div>
+  <a class="btn" href="https://jmsttfty.mychariow.shop/prd_e57xnnc9/checkout">Télécharger</a>
+</div>
+
+<script>
+(function(){var K="mdc_end24",end=0;
+try{end=+localStorage.getItem(K)}catch(e){}
+if(!end||end<Date.now()){end=Date.now()+24*3600000;try{localStorage.setItem(K,end)}catch(e){}}
+var els=document.querySelectorAll(".cd");function p(n){return String(n).padStart(2,"0")}
+function tick(){var t=Math.max(0,Math.round((end-Date.now())/1000));
+var v=p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60);
+els.forEach(function(e){e.textContent=v})}
+tick();setInterval(tick,1000)})();
+</script>
+</body>
+</html>
