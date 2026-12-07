@@ -449,5 +449,16 @@ var v=p(Math.floor(t/3600))+":"+p(Math.floor(t%3600/60))+":"+p(t%60);
 els.forEach(function(e){e.textContent=v})}
 tick();setInterval(tick,1000)})();
 </script>
+   <script>
+/* ============================================
+   TON LIEN DE PAIEMENT : change-le ICI uniquement
+   ============================================ */
+var LIEN_PAIEMENT = "https://link.saspay.me/s_4nwfcjgle";
+
+/* Applique le lien à tous les boutons d'achat du site */
+document.querySelectorAll("a.btn").forEach(function(b){
+  b.href = LIEN_PAIEMENT;
+});
+</script>
 </body>
 </html>
